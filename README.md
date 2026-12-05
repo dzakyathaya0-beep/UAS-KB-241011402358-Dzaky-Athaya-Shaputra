@@ -2,11 +2,11 @@
 
 Sistem pakar diagnosa penyakit diabetes berdasarkan gejala, menggunakan metode **Certainty Factor (CF)**.
 
-Proyek [isi jenis tugas, misalnya UAS Kecerdasan Buatan], [nama kampus], [fakultas].
+Proyek UAS Kecerdasan Buatan, Universitas Pamulang, Fakultas Ilmu Komputer (Kategori A: Sistem Pakar Cerdas).
 
-- Penulis: [Nama Lengkap] (NIM [NIM]), [Program Studi]
+- Penulis: [Dzaky Athaya Shaputra] (241011402358), [Teknik Informatika]
 - Dosen pengampu: [Nama Dosen]
-- Aplikasi: [file:///C:/Semester%205/Kecerdasan%20Buatan/DASHealth.html](https://github.com/dzakyathaya0-beep/UAS-KB-241011402358-Dzaky-Athaya-Shaputra/issues/1)
+- Aplikasi:(https://github.com/dzakyathaya0-beep/UAS-KB-241011402358-Dzaky-Athaya-Shaputra/issues/1)
 
 ## Fitur
 
