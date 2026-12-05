@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+DASHealth | Sistem Pakar Diabetes
+</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+
+--bg:#f4f8fb;
+--card:#ffffff;
+--text:#1e293b;
+--primary:#0ea5e9;
+--secondary:#14b8a6;
+
+}
+
+body.dark{
+
+--bg:#0f172a;
+--card:#1e293b;
+--text:#f8fafc;
+--primary:#38bdf8;
+
+}
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+
+}
+
+body{
+
+background:var(--bg);
+color:var(--text);
+
+transition:.4s;
+
+}
+
+.navbar{
+
+position:sticky;
+top:0;
+
+background:var(--primary);
+
+padding:15px 30px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+z-index:999;
+
+}
+
+.navbar h2{
+
+color:white;
+
+}
+
+.navbar button{
+
+margin-left:10px;
+
+}
+
+.hero{
+
+background:linear-gradient(
+135deg,
+#0ea5e9,
+#0284c7
+);
+
+color:white;
+
+padding:80px 20px;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+margin-top:15px;
+
+}
+
+.container{
+
+max-width:1200px;
+
+margin:auto;
+
+padding:30px;
+
+}
+
+.section{
+
+background:var(--card);
+
+padding:25px;
+
+border-radius:15px;
+
+margin-bottom:25px;
+
+box-shadow:
+0 0 15px rgba(0,0,0,.1);
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+}
+
+.card{
+
+background:var(--primary);
+
+color:white;
+
+padding:20px;
+
+border-radius:15px;
+
+text-align:center;
+
+}
+
+.card h3{
+
+font-size:35px;
+
+}
+
+input,
+select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:6px;
+
+margin-bottom:12px;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+}
+
+button{
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+background:var(--secondary);
+
+color:white;
+
+font-weight:bold;
+
+}
+
+button:hover{
+
+opacity:.9;
+
+}
+
+#loginPage{
+
+max-width:500px;
+
+margin:60px auto;
+
+}
+
+.hasil{
+
+background:#ecfeff;
+
+padding:20px;
+
+border-radius:15px;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+<div class="section">
+
+<h2>Login DASHealth</h2>
+
+<br>
+
+<label>Role</label>
+
+<select id="role">
+
+<option value="pasien">
+Pasien
+</option>
+
+<option value="admin">
+Admin
+</option>
+
+</select>
+
+<label>Username</label>
+
+<input
+type="text"
+id="username">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password">
+
+<button
+onclick="login()">
+
+Masuk
+
+</button>
+
+</div>
+
+</div>
+
+<!-- APP -->
+
+<div id="app"
+style="display:none">
+
+<nav class="navbar">
+
+<h2>DASHealth</h2>
+
+<div>
+
+<button
+onclick="toggleDark()">
+
+🌙
+
+</button>
+
+<button
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>DASHealth</h1>
+
+<p>
+
+Sistem Pakar Diagnosa
+Penyakit Diabetes
+Menggunakan
+Metode Certainty Factor
+
+</p>
+
+</section>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+
+<div class="section">
+
+<h2>
+Dashboard Statistik
+</h2>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>
+10
+</h3>
+
+<p>
+Data Gejala
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+3
+</h3>
+
+<p>
+Jenis Diagnosa
+</p>
+
+</div>
+
+<div class="card">
+
+<h3 id="jumlahRiwayat">
+0
+</h3>
+
+<p>
+Riwayat Konsultasi
+</p>
+
+</div>
+
+</div>
+
+<br>
+
+<canvas
+id="chart">
+</canvas>
+
+</div>
+
+<!-- KONSULTASI -->
+
+<div class="section">
+
+<h2>
+Konsultasi Diabetes
+</h2>
+
+<br>
+
+<div id="formGejala">
+</div>
+
+<button
+onclick="prosesDiagnosa()">
+
+Analisis Sekarang
+
+</button>
+
+<div id="hasil">
+</div>
+
+</div>
+<!-- TENTANG DIABETES -->
+
+<div class="section" id="tentang">
+
+<h2>
+Tentang Diabetes
+</h2>
+
+<br>
+
+<p>
+
+Diabetes Mellitus adalah penyakit kronis yang
+terjadi ketika tubuh tidak dapat memproduksi
+insulin yang cukup atau tidak mampu
+menggunakan insulin secara efektif.
+
+</p>
+
+<br>
+
+<h3>
+Jenis Diabetes
+</h3>
+
+<ul>
+
+<li>
+Diabetes Tipe 1
+</li>
+
+<li>
+Diabetes Tipe 2
+</li>
+
+<li>
+Diabetes Gestasional
+</li>
+
+</ul>
+
+</div>
+
+<!-- PENCEGAHAN -->
+
+<div class="section" id="pencegahan">
+
+<h2>
+Pencegahan Diabetes
+</h2>
+
+<br>
+
+<ul>
+
+<li>
+Menjaga berat badan ideal
+</li>
+
+<li>
+Olahraga teratur
+</li>
+
+<li>
+Mengurangi konsumsi gula
+</li>
+
+<li>
+Hindari merokok
+</li>
+
+<li>
+Rutin pemeriksaan kesehatan
+</li>
+
+<li>
+Konsumsi makanan sehat
+</li>
+
+</ul>
+
+</div>
+
+<!-- GRAFIK TREN -->
+
+<div class="section">
+
+<h2>
+Grafik Tren Diagnosa
+</h2>
+
+<br>
+
+<canvas id="trendChart"></canvas>
+
+</div>
+
+<!-- RIWAYAT -->
+
+<div class="section">
+
+<h2>
+Riwayat Konsultasi
+</h2>
+
+<br>
+
+<table
+border="1"
+width="100%"
+cellpadding="10">
+
+<thead>
+
+<tr>
+
+<th>Tanggal</th>
+
+<th>Diagnosa</th>
+
+<th>Persentase</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tblRiwayat">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<footer
+style="
+background:#0f172a;
+color:white;
+padding:30px;
+text-align:center;
+">
+
+<h3>DASHealth</h3>
+
+<p>
+
+Sistem Pakar Diagnosa Diabetes
+Menggunakan Certainty Factor
+
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+/* =======================
+DATA GEJALA
+======================= */
+
+const gejala=[
+
+{
+kode:"G01",
+nama:"Sering Haus"
+},
+
+{
+kode:"G02",
+nama:"Sering Buang Air Kecil"
+},
+
+{
+kode:"G03",
+nama:"Berat Badan Menurun"
+},
+
+{
+kode:"G04",
+nama:"Mudah Lelah"
+},
+
+{
+kode:"G05",
+nama:"Penglihatan Kabur"
+},
+
+{
+kode:"G06",
+nama:"Luka Sulit Sembuh"
+},
+
+{
+kode:"G07",
+nama:"Kesemutan"
+},
+
+{
+kode:"G08",
+nama:"Sering Lapar"
+},
+
+{
+kode:"G09",
+nama:"Kulit Gatal"
+},
+
+{
+kode:"G10",
+nama:"Riwayat Diabetes Keluarga"
+}
+
+];
+
+/* =======================
+DATA PENYAKIT
+======================= */
+
+const penyakit=[
+
+{
+
+nama:"Diabetes Tipe 1",
+
+aturan:[
+
+{kode:"G01",cf:0.8},
+{kode:"G02",cf:0.9},
+{kode:"G03",cf:0.8},
+{kode:"G08",cf:0.7}
+
+]
+
+},
+
+{
+
+nama:"Diabetes Tipe 2",
+
+aturan:[
+
+{kode:"G01",cf:0.8},
+{kode:"G02",cf:0.8},
+{kode:"G04",cf:0.7},
+{kode:"G05",cf:0.8},
+{kode:"G10",cf:0.9}
+
+]
+
+},
+
+{
+
+nama:"Prediabetes",
+
+aturan:[
+
+{kode:"G01",cf:0.5},
+{kode:"G04",cf:0.6},
+{kode:"G09",cf:0.4}
+
+]
+
+}
+
+];
+
+/* =======================
+RENDER GEJALA
+======================= */
+
+function renderGejala(){
+
+let html='';
+
+gejala.forEach(g=>{
+
+html+=`
+
+<div class="gejala">
+
+<label>
+
+<b>${g.nama}</b>
+
+</label>
+
+<select id="${g.kode}">
+
+<option value="0">
+Tidak
+</option>
+
+<option value="0.2">
+Tidak Tahu
+</option>
+
+<option value="0.4">
+Sedikit Yakin
+</option>
+
+<option value="0.6">
+Cukup Yakin
+</option>
+
+<option value="0.8">
+Yakin
+</option>
+
+<option value="1">
+Sangat Yakin
+</option>
+
+</select>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById(
+"formGejala"
+)
+.innerHTML=html;
+
+}
+
+/* =======================
+CERTAINTY FACTOR
+======================= */
+
+function prosesDiagnosa(){
+
+let hasil=[];
+
+penyakit.forEach(p=>{
+
+let totalCF=0;
+
+let pertama=true;
+
+p.aturan.forEach(a=>{
+
+let userCF=
+parseFloat(
+document
+.getElementById(a.kode)
+.value
+);
+
+let cf=
+userCF*a.cf;
+
+if(cf>0){
+
+if(pertama){
+
+totalCF=cf;
+
+pertama=false;
+
+}
+
+else{
+
+totalCF=
+totalCF+
+(
+cf*(1-totalCF)
+);
+
+}
+
+}
+
+});
+
+hasil.push({
+
+nama:p.nama,
+
+cf:totalCF
+
+});
+
+});
+
+hasil.sort(
+(a,b)=>b.cf-a.cf
+);
+
+let terbaik=
+hasil[0];
+
+let persen=
+(
+terbaik.cf*100
+).toFixed(2);
+
+document
+.getElementById(
+"hasil"
+)
+.innerHTML=
+
+`
+
+<div class="hasil">
+
+<h2>
+${terbaik.nama}
+</h2>
+
+<p>
+
+Tingkat Keyakinan
+
+<b>
+${persen}%
+</b>
+
+</p>
+
+</div>
+
+`;
+
+simpanRiwayat(
+terbaik.nama,
+persen
+);
+
+}
+
+/* =======================
+LOGIN
+======================= */
+
+function login(){
+
+let user=
+document
+.getElementById(
+"username"
+)
+.value;
+
+let pass=
+document
+.getElementById(
+"password"
+)
+.value;
+
+if(
+
+(user==="admin" &&
+pass==="admin123")
+
+||
+
+(user==="pasien" &&
+pass==="123")
+
+)
+
+{
+
+localStorage.setItem(
+"login",
+"true"
+);
+
+showApp();
+
+}
+
+else{
+
+alert(
+"Login Gagal"
+);
+
+}
+
+}
+
+function showApp(){
+
+document
+.getElementById(
+"loginPage"
+)
+.style.display="none";
+
+document
+.getElementById(
+"app"
+)
+.style.display="block";
+
+renderGejala();
+
+loadRiwayat();
+
+updateChart();
+
+updateTrendChart();
+
+}
+
+function logout(){
+
+localStorage.removeItem(
+"login"
+);
+
+location.reload();
+
+}
+
+/* =======================
+DARK MODE
+======================= */
+
+function toggleDark(){
+
+document.body
+.classList.toggle(
+"dark"
+);
+
+localStorage.setItem(
+
+"theme",
+
+document.body
+.classList.contains(
+"dark"
+)
+
+);
+
+}
+
+if(
+localStorage.getItem(
+"theme"
+)==="true"
+){
+
+document.body
+.classList.add(
+"dark"
+);
+
+}
+
+/* =======================
+RIWAYAT
+======================= */
+
+function simpanRiwayat(
+hasil,
+persen
+){
+
+let data=
+
+JSON.parse(
+
+localStorage
+.getItem(
+"riwayat"
+)
+
+)||[];
+
+data.push({
+
+tanggal:
+new Date()
+.toLocaleString(),
+
+hasil,
+persen
+
+});
+
+localStorage.setItem(
+
+"riwayat",
+
+JSON.stringify(
+data
+)
+
+);
+
+loadRiwayat();
+
+updateChart();
+
+updateTrendChart();
+
+}
+
+function loadRiwayat(){
+
+let data=
+
+JSON.parse(
+
+localStorage
+.getItem(
+"riwayat"
+)
+
+)||[];
+
+let html='';
+
+data.forEach(d=>{
+
+html+=`
+
+<tr>
+
+<td>
+${d.tanggal}
+</td>
+
+<td>
+${d.hasil}
+</td>
+
+<td>
+${d.persen}%
+</td>
+
+</tr>
+
+`;
+
+});
+
+document
+.getElementById(
+"tblRiwayat"
+)
+.innerHTML=html;
+
+document
+.getElementById(
+"jumlahRiwayat"
+)
+.innerHTML=
+data.length;
+
+}
+
+/* =======================
+PIE CHART
+======================= */
+
+let pieChart;
+
+function updateChart(){
+
+let data=
+
+JSON.parse(
+
+localStorage
+.getItem(
+"riwayat"
+)
+
+)||[];
+
+let tinggi=0;
+let sedang=0;
+let rendah=0;
+
+data.forEach(x=>{
+
+let p=
+parseFloat(
+x.persen
+);
+
+if(p>=80)
+tinggi++;
+
+else if(p>=60)
+sedang++;
+
+else
+rendah++;
+
+});
+
+if(pieChart)
+pieChart.destroy();
+
+pieChart=
+new Chart(
+
+document
+.getElementById(
+"chart"
+),
+
+{
+
+type:"doughnut",
+
+data:{
+
+labels:[
+"Tinggi",
+"Sedang",
+"Rendah"
+],
+
+datasets:[{
+
+data:[
+tinggi,
+sedang,
+rendah
+]
+
+}]
+
+}
+
+});
+
+}
+
+/* =======================
+TREND CHART
+======================= */
+
+let trendChart;
+
+function updateTrendChart(){
+
+let history=
+
+JSON.parse(
+
+localStorage
+.getItem(
+"riwayat"
+)
+
+)||[];
+
+let labels=[];
+let values=[];
+
+history.forEach((d,i)=>{
+
+labels.push(
+"Diagnosa "+
+(i+1)
+);
+
+values.push(
+parseFloat(
+d.persen
+)
+);
+
+});
+
+if(trendChart)
+trendChart.destroy();
+
+trendChart=
+new Chart(
+
+document
+.getElementById(
+"trendChart"
+),
+
+{
+
+type:"line",
+
+data:{
+
+labels:labels,
+
+datasets:[{
+
+label:
+"Persentase Risiko",
+
+data:values,
+
+borderColor:
+"#0ea5e9",
+
+backgroundColor:
+"rgba(14,165,233,.3)",
+
+fill:true
+
+}]
+
+}
+
+});
+
+}
+
+/* =======================
+AUTO LOGIN
+======================= */
+
+if(
+localStorage.getItem(
+"login"
+)==="true"
+){
+
+showApp();
+
+}
+
+</script>
+
+</body>
+</html>
