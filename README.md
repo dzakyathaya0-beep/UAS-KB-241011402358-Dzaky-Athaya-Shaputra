@@ -6,7 +6,7 @@ Proyek [isi jenis tugas, misalnya UAS Kecerdasan Buatan], [nama kampus], [fakult
 
 - Penulis: [Nama Lengkap] (NIM [NIM]), [Program Studi]
 - Dosen pengampu: [Nama Dosen]
-- Aplikasi: [https://username.github.io/nama-repo/](https://username.github.io/nama-repo/)
+- Aplikasi: file:///C:/Semester%205/Kecerdasan%20Buatan/DASHealth.html
 
 ## Fitur
 
